@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maart.Chich | Product Rating Form</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(160deg, #ffd9ef 0%, #f3c9ea 40%, #cdb3e8 100%);
+    color: #6b2c52;
+  }
+
+  header {
+    background: linear-gradient(135deg, #f78fc6 0%, #d9a8dd 45%, #9cc3e8 100%);
+    color: white;
+    padding: 30px 50px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  header .logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  header .header-text {
+    text-align: left;
+  }
+
+  header h1 {
+    font-size: 38px;
+    letter-spacing: 1px;
+  }
+
+  header p {
+    margin-top: 10px;
+    color: #fde3f2;
+  }
+
+  section {
+    max-width: 700px;
+    margin: auto;
+    padding: 50px 20px;
+  }
+
+  .form-card {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(176, 60, 130, 0.2);
+  }
+
+  fieldset {
+    border: none;
+    border-top: 2px solid #fbd2eb;
+    padding: 20px 0 10px;
+    margin-bottom: 10px;
+  }
+
+  legend {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d6488a;
+    padding: 0 0 10px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #6b2c52;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ec9bcb;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #fff5fb;
+    color: #6b2c52;
+    transition: 0.3s;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="number"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #d6488a;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.25);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  small.hint {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 14px;
+    color: #b06a93;
+    font-size: 13px;
+  }
+
+  .radio-option,
+  .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .radio-option input,
+  .checkbox-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #d6488a;
+    cursor: pointer;
+  }
+
+  .radio-option label,
+  .checkbox-option label {
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+  }
+
+  .button-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+  }
+
+  button {
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button[type="submit"] {
+    background: linear-gradient(135deg, #f48fc6, #d6488a);
+    color: white;
+  }
+
+  button[type="submit"]:hover {
+    background: linear-gradient(135deg, #d6488a, #b8316d);
+  }
+
+  button[type="reset"] {
+    background-color: white;
+    color: #d6488a;
+    border: 2px solid #d6488a;
+  }
+
+  button[type="reset"]:hover {
+    background-color: #5b9bd5;
+    color: white;
+    border-color: #5b9bd5;
+  }
+
+  footer {
+    background: linear-gradient(135deg, #9cc3e8, #d9a8dd, #f78fc6);
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .form-status {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: bold;
+    min-height: 20px;
+  }
+
+  .form-status.success {
+    color: #2f8f4e;
+  }
+
+  .form-status.error {
+    color: #c0392b;
+  }
+
+  .form-status.sending {
+    color: #b06a93;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="images/logo.jpg" alt="Maart.Chich Logo" class="logo">
+  <div class="header-text">
+    <h1>Maart.Chich</h1>
+    <p>Product Rating &amp; Feedback Form</p>
+  </div>
+</header>
+
+<section>
+  <div class="form-card">
+      <form id="feedbackForm" action="https://script.google.com/macros/s/AKfycbzuvcPuGamBnh-8ELWL1xNvjJ9KeN1HHl7Wkxc6hD0wl9Ve_vHADSiwsKTX7KWHiV0h/exec" method="post">
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" placeholder="Enter your age" min="1" max="120" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>How did you know about us?</legend>
+
+        <div class="radio-option">
+          <input type="radio" id="ref-facebook" name="referralSource" value="Facebook Page">
+          <label for="ref-facebook">Facebook Page</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="ref-instagram" name="referralSource" value="Instagram">
+          <label for="ref-instagram">Instagram</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="ref-tiktok" name="referralSource" value="TikTok">
+          <label for="ref-tiktok">TikTok</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="ref-friend" name="referralSource" value="Friend/Family">
+          <label for="ref-friend">Friend / Family</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="ref-bazaar" name="referralSource" value="Bazaar/Market Event">
+          <label for="ref-bazaar">Bazaar / Market Event</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="ref-other" name="referralSource" value="Other">
+          <label for="ref-other">Other</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which type of product did you purchase?</legend>
+
+        <div class="radio-option">
+          <input type="radio" id="product-amigurumi" name="productType" value="Amigurumi (Stuffed Toys)">
+          <label for="product-amigurumi">Amigurumi (Stuffed Toys)</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="product-bags" name="productType" value="Bags/Pouches">
+          <label for="product-bags">Bags / Pouches</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="product-wearables" name="productType" value="Clothing/Wearables">
+          <label for="product-wearables">Clothing / Wearables</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="product-homedecor" name="productType" value="Home Decor">
+          <label for="product-homedecor">Home Decor</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="product-other" name="productType" value="Other">
+          <label for="product-other">Other</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What influenced your purchase? (Select all that apply)</legend>
+
+        <div class="checkbox-option">
+          <input type="checkbox" id="factor-design" name="purchaseFactors" value="Design/Pattern">
+          <label for="factor-design">Design / Pattern</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="factor-quality" name="purchaseFactors" value="Quality of Material">
+          <label for="factor-quality">Quality of Material</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="factor-price" name="purchaseFactors" value="Price">
+          <label for="factor-price">Price</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="factor-recommendation" name="purchaseFactors" value="Recommendation">
+          <label for="factor-recommendation">Recommendation from Others</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="factor-packaging" name="purchaseFactors" value="Packaging/Presentation">
+          <label for="factor-packaging">Packaging / Presentation</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Satisfaction Ratings</legend>
+
+        <label for="productSatisfaction">Product Satisfaction</label>
+        <select id="productSatisfaction" name="productSatisfaction" required>
+          <option value="" disabled selected>Select your rating</option>
+          <option value="Very Satisfied">Very Satisfied</option>
+          <option value="Satisfied">Satisfied</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Dissatisfied">Dissatisfied</option>
+          <option value="Very Dissatisfied">Very Dissatisfied</option>
+        </select>
+
+        <label for="serviceSatisfaction">Overall Transaction/Service Satisfaction</label>
+        <select id="serviceSatisfaction" name="serviceSatisfaction" required>
+          <option value="" disabled selected>Select your rating</option>
+          <option value="Very Satisfied">Very Satisfied</option>
+          <option value="Satisfied">Satisfied</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Dissatisfied">Dissatisfied</option>
+          <option value="Very Dissatisfied">Very Dissatisfied</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional Feedback</legend>
+
+        <label for="comments">Comments / Suggestions</label>
+        <small class="hint">Let us know your thoughts, suggestions, or any issues you encountered.</small>
+        <textarea id="comments" name="comments" placeholder="Type your feedback here..."></textarea>
+      </fieldset>
+
+      <div class="button-row">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+
+
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Maart.Chich | Crafts by Chich</p>
+</footer>
+
+
+</body>
+</html>
